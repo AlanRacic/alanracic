@@ -1,67 +1,67 @@
 # .NET Software Engineer
 
-### ASP.NET Core · Backend Systems · Enterprise APIs · Cloud Application Development
+### C# · ASP.NET Core · Backend Engineering · Distributed Systems · Azure
 
-I’m a .NET Software Engineer focused on building reliable backend systems and business applications with **C#, .NET 10, ASP.NET Core, Web APIs, Entity Framework Core, and SQL Server**.
+I build backend systems and business applications with **C#, .NET 10, ASP.NET Core, Entity Framework Core and SQL Server**. My independent projects focus on reliable APIs, asynchronous messaging, data consistency, observability, automated testing and containerized delivery.
 
-My work focuses on maintainable application architecture, secure API design, data access, caching, external system integration, resilience, observability, automated testing, containerization, and cloud delivery.
-
-Before focusing on software engineering, I led international IT and digital transformation initiatives across Europe. That experience continues to shape how I approach technical solutions — with attention to business requirements, maintainability, collaboration, and long-term system evolution.
-
----
-
-## Engineering Focus
-
-- **Backend & API Engineering** — ASP.NET Core, REST APIs, MVC, Dependency Injection, configuration, DTO boundaries, and structured error handling
-- **Data & Persistence** — SQL Server, Entity Framework Core, LINQ, Code-First, Database-First, migrations, pagination, indexing, and optimistic concurrency
-- **Security** — ASP.NET Core Identity, authentication, authorization, role-based access control, JWT, and user-owned resources
-- **Caching & Integration** — Redis, in-memory caching, cache invalidation, `HttpClient`, external API integration, and resilience strategies
-- **Observability & Background Processing** — structured logging, OpenTelemetry, health checks, Hangfire, retry, timeout, and fallback behavior
-- **Testing & Delivery** — xUnit, Moq, integration testing, Testcontainers, Docker, GitHub Actions, GHCR, OIDC, and Azure
-
----
+My background in international IT and business leadership complements my software engineering work, bringing a practical understanding of business requirements, technical trade-offs, collaboration and long-term system maintainability.
 
 ## Flagship Project
 
+### [ConferenceProFlow](https://github.com/AlanRacic/ConferenceProFlow) — Distributed .NET Backend
+
+**Latest release: [v1.0.0](https://github.com/AlanRacic/ConferenceProFlow/releases/tag/v1.0.0) · December 2026**
+
+A production-aware portfolio project inspired by conference operations: accepting registrations asynchronously, allocating limited seats without overbooking and maintaining an independent analytics projection across service boundaries.
+
+- **Distributed architecture:** three independently deployable .NET applications, service-owned SQL databases, RabbitMQ operational messaging, Apache Kafka analytics and isolated bounded replay.
+- **Reliability and consistency:** Transactional Outbox, Durable Inbox, at-least-once delivery, idempotent processing, optimistic concurrency and bounded retries.
+- **Observability and performance:** OpenTelemetry, Jaeger, Prometheus, Grafana, k6 and SQL diagnostics.
+- **Delivery and quality:** Docker, local Kubernetes, xUnit, Testcontainers, GitHub Actions and automated NuGet vulnerability auditing.
+
+**Selected engineering results**
+
+| Result | Evidence |
+|---|---|
+| **424 passing automated tests** | 226 unit and 198 integration tests; zero failures or skips in the [final CI run](https://github.com/AlanRacic/ConferenceProFlow/actions/runs/47172910560). |
+| **~87% lower sampled peak Outbox backlog** | Approximately 47 to 6 pending rows in a local 5 registrations/s comparison; sampled backlog, not end-to-end latency. [Performance report](https://github.com/AlanRacic/ConferenceProFlow/blob/v1.0.0/docs/M4_5_FINAL_VALIDATION_REPORT.md) |
+| **21/21 successful SQL validation checks** | Following controlled Kubernetes recovery and Registration API restart. [Recovery report](https://github.com/AlanRacic/ConferenceProFlow/blob/v1.0.0/docs/M5_5_KUBERNETES_VALIDATION_REPORT.md) |
+
+[Architecture & setup](https://github.com/AlanRacic/ConferenceProFlow) · [Technical walkthrough & source code map](https://github.com/AlanRacic/ConferenceProFlow/blob/v1.0.0/docs/PORTFOLIO_TECHNICAL_OVERVIEW.md) · [Release notes](https://github.com/AlanRacic/ConferenceProFlow/releases/tag/v1.0.0)
+
+## Featured Backend & Cloud Project
+
 ### [EnterpriseOperationsAPI](https://github.com/AlanRacic/EnterpriseOperationsAPI)
 
-Production-oriented ASP.NET Core Web API designed around maintainability, reliability, observability, automated testing, and cloud delivery.
+ASP.NET Core Web API applying production-oriented patterns for maintainability, API security, integration resilience and cloud delivery.
 
-- Clean Architecture across Domain, Application, Infrastructure, and API layers
-- ASP.NET Core Identity, role-based authorization, EF Core / SQL Server, pagination, indexing, and `rowversion` optimistic concurrency
-- Redis and in-memory caching, resilient external HTTP integration, Hangfire, OpenTelemetry, structured logging, and health checks
-- Unit and integration testing with xUnit, Moq, `WebApplicationFactory`, Testcontainers, and SQL Server
-- Docker, GitHub Actions CI/CD, GHCR, Azure Container Apps, Azure SQL, and federated OIDC authentication for deployment
+- Clean Architecture, ASP.NET Core Identity, role-based authorization, EF Core / SQL Server, pagination, indexing and optimistic concurrency.
+- Redis and in-memory caching with version-based invalidation, resilient `HttpClient` integration, Hangfire, OpenTelemetry and health checks.
+- xUnit, Moq, SQL Server Testcontainers integration tests and Docker; automated container deployment to Azure Container Apps with Azure SQL persistence, GitHub Actions, GHCR and OIDC federation.
 
-The repository README documents the architecture, request flows, testing strategy, infrastructure, configuration, and deployment pipeline in detail.
+## Engineering Toolkit
 
----
+| Area | Technologies and practices |
+|---|---|
+| Backend & architecture | C#, .NET 10, ASP.NET Core, REST APIs, Minimal APIs, MVC, Clean Architecture, dependency injection, background workers |
+| Data & consistency | SQL Server, EF Core, LINQ, Code-First, Database-First, transactions, indexing, optimistic concurrency |
+| Messaging & resilience | RabbitMQ, Apache Kafka, Transactional Outbox, Durable Inbox, idempotency, eventual consistency, retries and timeouts |
+| Security & integration | ASP.NET Core Identity, JWT, role-based authorization, Redis, in-memory caching, `HttpClient`, external API integration |
+| Observability & performance | OpenTelemetry, Jaeger, Prometheus, Grafana, structured logging, health checks, k6 |
+| Testing & delivery | xUnit, Moq, Testcontainers, Docker, Docker Compose, Kubernetes, GitHub Actions, GHCR, Azure Container Apps, Azure SQL, OIDC |
 
-## Selected Projects
+## Other Selected Projects
 
-### [WebShopMVC](https://github.com/AlanRacic/WebShopMVC)
+| Project | Focus |
+|---|---|
+| [WeatherGatewayAPI](https://github.com/AlanRacic/WeatherGatewayAPI) | External API integration, typed `HttpClient`, JWT authorization, DTO mapping and Azure App Service deployment. |
+| [WebShopMVC](https://github.com/AlanRacic/WebShopMVC) | E-commerce workflows, ASP.NET Core MVC, Identity, role-based administration, SQL Server and Docker Compose. |
+| [MovieManagementAPI](https://github.com/AlanRacic/MovieManagementAPI) | Multi-project REST API and MVC client, repository-based data access, database-side filtering, sorting, pagination and xUnit tests. |
 
-ASP.NET Core MVC e-commerce application with Identity, role-based administration, product management, session-backed shopping cart, checkout and order workflows, EF Core / SQL Server persistence, and a Docker Compose development environment.
-
-### [WeatherGatewayAPI](https://github.com/AlanRacic/WeatherGatewayAPI)
-
-ASP.NET Core integration API using typed `HttpClient`, external-service DTO mapping, JWT-protected endpoints, structured error handling and logging, GitHub Actions CI/CD, and Azure App Service deployment.
-
-### [MovieManagementAPI](https://github.com/AlanRacic/MovieManagementAPI)
-
-Multi-project .NET solution separating an ASP.NET Core REST API, MVC client, EF Core data library, and xUnit tests, with repository-based persistence, `IHttpClientFactory` API consumption, database-side filtering, sorting, and pagination.
-
-### [InvoiceManagementMVC](https://github.com/AlanRacic/InvoiceManagementMVC)
-
-ASP.NET Core MVC application demonstrating EF Core Database-First, SQL Server relationships, eager loading, invoice total calculations, and partial-class extensions that keep custom logic separate from scaffolded entities.
-
-### [TodoListAPI](https://github.com/AlanRacic/TodoListAPI)
-
-ASP.NET Core application combining MVC and authenticated REST API workflows with Identity, per-user resource ownership, dedicated API contracts, EF Core Code-First migrations, and SQL Server.
-
----
+Additional projects: [InvoiceManagementMVC](https://github.com/AlanRacic/InvoiceManagementMVC) — EF Core Database-First and relational business logic; [TodoListAPI](https://github.com/AlanRacic/TodoListAPI) — authenticated APIs and per-user resource ownership.
 
 ## Connect
 
-- [LinkedIn](https://www.linkedin.com/in/alanracic)
-- Email: [alan.racic@gmail.com](mailto:alan.racic@gmail.com)
+Open to .NET backend and software engineering opportunities.
+
+[LinkedIn](https://www.linkedin.com/in/alanracic) · [Email](mailto:alan.racic@gmail.com)
