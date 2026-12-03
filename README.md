@@ -63,5 +63,3 @@ Additional projects: [InvoiceManagementMVC](https://github.com/AlanRacic/Invoice
 ## Connect
 
 Open to .NET backend and software engineering opportunities.
-
-[LinkedIn](https://www.linkedin.com/in/alanracic) · [Email](mailto:alan.racic@gmail.com)
