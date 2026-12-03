@@ -59,7 +59,3 @@ ASP.NET Core Web API applying production-oriented patterns for maintainability, 
 | [MovieManagementAPI](https://github.com/AlanRacic/MovieManagementAPI) | Multi-project REST API and MVC client, repository-based data access, database-side filtering, sorting, pagination and xUnit tests. |
 
 Additional projects: [InvoiceManagementMVC](https://github.com/AlanRacic/InvoiceManagementMVC) — EF Core Database-First and relational business logic; [TodoListAPI](https://github.com/AlanRacic/TodoListAPI) — authenticated APIs and per-user resource ownership.
-
-## Connect
-
-Open to .NET backend and software engineering opportunities.
