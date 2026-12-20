@@ -1,70 +1,49 @@
 # .NET Software Engineer
 
-### C# · ASP.NET Core · Backend Development · Distributed Systems · Azure
+I build backend services and business applications with **C#, .NET 10, ASP.NET Core, EF Core and SQL Server**. I focus on how systems handle concurrent updates, duplicate messages and temporary outages.
 
-I build backend systems, REST APIs and business applications with **C#, .NET 10, ASP.NET Core, Entity Framework Core and SQL Server**. My engineering work focuses on reliable asynchronous processing, data consistency, maintainable architecture, observability and automated testing.
+My background in international conference management shapes the problems I choose to solve. Some repositories also feature components I designed and implemented as part of larger client projects.
 
-Experience in international IT and business operations helps me translate complex business requirements into practical software solutions and evaluate technical trade-offs.
+## Explore the projects
 
-Selected repositories showcase my own implementations of backend solutions developed as part of broader client projects.
+| Project | Try it in your browser |
+| --- | --- |
+| [ConferenceProFlow](https://github.com/AlanRacic/ConferenceProFlow) | [Explore the interactive simulation](https://alanracic.github.io/ConferenceProFlow/) and see what happens when the allocation worker goes offline. |
+| [EnterpriseOperationsAPI](https://github.com/AlanRacic/EnterpriseOperationsAPI) | [Open Task Explorer](https://ca-enterpriseoperations-dev.whitebeach-8d6d1664.italynorth.azurecontainerapps.io/) to filter sample tasks and inspect the JSON response in a read-only Azure demo. |
+| [WeatherGatewayAPI](https://github.com/AlanRacic/WeatherGatewayAPI) | [Get current weather for Zagreb](https://weathergatewayapi-a8hqgeavazg6a5c3.italynorth-01.azurewebsites.net/api/demo/weather?city=Zagreb) from a live Azure App Service endpoint backed by OpenWeather. |
 
-## Flagship Project
+## ConferenceProFlow · Distributed seat allocation
 
-### [ConferenceProFlow](https://github.com/AlanRacic/ConferenceProFlow) — Distributed Conference Registration and Seat Allocation
+A registration can arrive while the allocation worker is offline. I designed the API to record the request as pending so the participant can check the outcome after recovery without registering again.
 
-**Release [v1.0.0](https://github.com/AlanRacic/ConferenceProFlow/releases/tag/v1.0.0) · December 2026**
+RabbitMQ carries seat requests and decisions. Each service uses its own SQL database, with transactional outboxes and durable inboxes to handle retries and duplicate deliveries. Apache Kafka lets the analytics worker process and replay finalized registrations independently.
 
-A distributed .NET 10 backend for conference registration, asynchronous seat allocation and event-driven analytics, drawing on my experience in international conference management.
+- **Capacity under contention.** The [SQL Server integration test](https://github.com/AlanRacic/ConferenceProFlow/blob/master/tests/ConferenceProFlow.Allocation.IntegrationTests/Processing/AllocationConcurrencyIntegrationTests.cs#L153) processes 100 requests for 10 seats with up to eight parallel operations. It verifies 10 confirmations, 90 rejections and exactly 10 reserved seats.
+- **Performance investigation.** In a [local k6 comparison](https://github.com/AlanRacic/ConferenceProFlow/blob/master/docs/M4_5_FINAL_VALIDATION_REPORT.md), the sampled peak outbox backlog fell from about 47 rows to 6 after I adjusted polling. End-to-end P95 latency improved only slightly.
+- **Automated testing.** [All 424 tests passed](https://github.com/AlanRacic/ConferenceProFlow/actions/runs/50518829491) across five test projects, with no skips.
 
-The system accepts registrations while allocation services are temporarily unavailable, processes pending requests after recovery and prevents overbooking under concurrent demand.
+[Run the .NET services locally](https://github.com/AlanRacic/ConferenceProFlow#run-the-local-demo) · [Review the architecture](https://github.com/AlanRacic/ConferenceProFlow/blob/master/docs/PORTFOLIO_TECHNICAL_OVERVIEW.md) · [See the Kubernetes recovery results](https://github.com/AlanRacic/ConferenceProFlow/blob/master/docs/M5_5_KUBERNETES_VALIDATION_REPORT.md)
 
-- **Distributed architecture** — Three independently deployable .NET applications with service-owned SQL Server databases, RabbitMQ for operational messaging and Apache Kafka for analytics and event replay.
-- **Reliability and consistency** — Transactional Outbox, Durable Inbox, idempotent message processing, optimistic concurrency and bounded retries.
-- **Observability and performance** — Distributed tracing with OpenTelemetry and Jaeger, application metrics with Prometheus and Grafana, and performance analysis using k6 and SQL diagnostics.
-- **Testing and delivery** — xUnit, Testcontainers, Docker Compose, local Kubernetes deployment, GitHub Actions and automated NuGet vulnerability auditing.
+## EnterpriseOperationsAPI · Concurrent task updates
 
-### Selected Engineering Results
+When two people edit the same task, the first save succeeds. If the second editor submits the old version, the API returns `409 Conflict` and preserves the first edit. The [integration test](https://github.com/AlanRacic/EnterpriseOperationsAPI/blob/master/tests/EnterpriseOperations.IntegrationTests/OperationTasks/OperationTaskConcurrencyTests.cs) exercises this through ASP.NET Core against SQL Server.
 
-| Result | Evidence |
-|---|---|
-| **424 passing automated tests** | 226 unit and 198 integration tests, with zero failures or skips in the [documented CI run](https://github.com/AlanRacic/ConferenceProFlow/actions/runs/47172910560). |
-| **~87% lower sampled peak Outbox backlog** | Adaptive polling reduced the sampled peak from approximately 47 to 6 pending rows in a local comparison at five registrations per second. [Performance report](https://github.com/AlanRacic/ConferenceProFlow/blob/v1.0.0/docs/M4_5_FINAL_VALIDATION_REPORT.md) |
-| **21/21 successful SQL validation checks** | Verified registration, allocation and analytics consistency following controlled Kubernetes recovery and an API restart. [Recovery report](https://github.com/AlanRacic/ConferenceProFlow/blob/v1.0.0/docs/M5_5_KUBERNETES_VALIDATION_REPORT.md) |
+The authenticated API uses ASP.NET Core Identity, role-based authorization and versioned Redis cache invalidation. GitHub Actions deploys the application to Azure Container Apps. The public explorer uses fictional data held in memory.
 
-[Architecture and setup](https://github.com/AlanRacic/ConferenceProFlow) · [Technical walkthrough and source code map](https://github.com/AlanRacic/ConferenceProFlow/blob/v1.0.0/docs/PORTFOLIO_TECHNICAL_OVERVIEW.md) · [Outbox polling tests](https://github.com/AlanRacic/ConferenceProFlow/blob/v1.0.0/tests/ConferenceProFlow.Registration.UnitTests/Infrastructure/Outbox/OutboxPollingPolicyTests.cs) · [Release notes](https://github.com/AlanRacic/ConferenceProFlow/releases/tag/v1.0.0)
+## WeatherGatewayAPI · External API resilience
 
-## Featured Backend and Cloud Project
+A single request resolves a city to coordinates and retrieves current conditions from OpenWeather. I use a typed HTTP client, timeouts, retries for transient failures and a circuit breaker to handle upstream disruptions.
 
-### [EnterpriseOperationsAPI](https://github.com/AlanRacic/EnterpriseOperationsAPI) — ASP.NET Core Web API with Clean Architecture and Azure
-
-A .NET 10 REST API for managing operational tasks, with role-based access control, distributed caching, resilient external integrations and automated cloud deployment.
-
-- **Architecture and security** — Clean Architecture, dependency injection, ASP.NET Core Identity, role-based authorization and centralized exception handling.
-- **Data access and consistency** — EF Core, SQL Server, server-side filtering and pagination, database indexing and optimistic concurrency using SQL Server rowversion.
-- **Caching and resilience** — Redis and in-memory caching with version-based invalidation, resilient HttpClient integrations and background processing with Hangfire.
-- **Testing and cloud delivery** — xUnit, Moq, SQL Server integration tests with Testcontainers, Docker and GitHub Actions CI/CD to Azure Container Apps and Azure SQL Database using OIDC authentication.
-
-[Architecture and implementation](https://github.com/AlanRacic/EnterpriseOperationsAPI) · [Concurrency integration test](https://github.com/AlanRacic/EnterpriseOperationsAPI/blob/master/tests/EnterpriseOperations.IntegrationTests/OperationTasks/OperationTaskConcurrencyTests.cs) · [CI/CD workflows](https://github.com/AlanRacic/EnterpriseOperationsAPI/tree/master/.github/workflows)
-
-## Engineering Toolkit
-
-| Area | Technologies and practices |
-|---|---|
-| Backend development | C#, .NET 10, ASP.NET Core, REST APIs, Minimal APIs, MVC, background workers |
-| Software architecture | Clean Architecture, SOLID principles, dependency injection, design patterns, event-driven architecture |
-| Data and persistence | SQL Server, Entity Framework Core, LINQ, Code-First, Database-First, transactions, indexing, optimistic concurrency |
-| Messaging and resilience | RabbitMQ, Apache Kafka, Transactional Outbox, Durable Inbox, idempotency, eventual consistency, retries and timeouts |
-| Security and integration | ASP.NET Core Identity, JWT, role-based authorization, HttpClient, external API integration |
-| Caching and observability | Redis, in-memory caching, OpenTelemetry, Jaeger, Prometheus, Grafana, structured logging, health checks |
-| Testing and performance | xUnit, Moq, Testcontainers, integration testing, k6, SQL diagnostics |
-| Cloud and delivery | Docker, Docker Compose, Kubernetes, GitHub Actions, GHCR, Azure Container Apps, Azure App Service, Azure SQL Database, OIDC |
-
-## Other Selected Projects
+## Other selected projects
 
 | Project | Engineering focus |
-|---|---|
-| [WeatherGatewayAPI](https://github.com/AlanRacic/WeatherGatewayAPI) | External API integration, typed HttpClient, JWT authentication, DTO mapping and Azure App Service deployment |
-| [WebShopMVC](https://github.com/AlanRacic/WebShopMVC) | E-commerce workflows, ASP.NET Core MVC, Identity, role-based administration, inventory management and Docker Compose |
-| [MovieManagementAPI](https://github.com/AlanRacic/MovieManagementAPI) | REST API and separate MVC client, repository-based data access, server-side filtering, pagination and xUnit tests |
-| [InvoiceManagementMVC](https://github.com/AlanRacic/InvoiceManagementMVC) | EF Core Database-First, SQL Server reverse engineering, relational data modeling and invoice calculations |
-| [TodoListAPI](https://github.com/AlanRacic/TodoListAPI) | Authenticated REST APIs, ASP.NET Core Identity, per-user resource ownership and EF Core migrations |
+| --- | --- |
+| [WebShopMVC](https://github.com/AlanRacic/WebShopMVC) | Transactional checkout, inventory updates and optimistic concurrency |
+| [MovieManagementAPI](https://github.com/AlanRacic/MovieManagementAPI) | REST API and separate MVC client with server-side filtering and pagination |
+| [InvoiceManagementMVC](https://github.com/AlanRacic/InvoiceManagementMVC) | EF Core Database-First, relational modeling and invoice calculations |
+| [TodoListAPI](https://github.com/AlanRacic/TodoListAPI) | ASP.NET Core Identity and per-user access to tasks |
+
+## Tools I use
+
+- **Testing and diagnostics** — xUnit, Testcontainers, k6, OpenTelemetry, Jaeger, Prometheus and Grafana
+- **Delivery and infrastructure** — Docker Compose, Kubernetes, GitHub Actions, Azure Container Apps, Azure App Service and Azure SQL Database
